@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your story | Epilego</title>
+<meta name="description" content="A lined page for your testimony.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main id="top">
+<header class="top"><nav aria-label="Main"><a href="shop.html">Shop</a><a href="name.html">The name</a><a href="story.html" aria-current=page>Your story</a></nav><a class="logo" href="index.html" aria-label="Epilego, home"><svg viewBox="14 10 290 398" stroke-linejoin="round" aria-hidden="true"><path d="M22 34H296V98H266V94A28 28 0 0 0 238 66H154V170A16 16 0 0 0 170 186H216A14 14 0 0 0 230 172V152H258V246H230V226A14 14 0 0 0 216 212H170A16 16 0 0 0 154 228V366H238A28 28 0 0 0 266 338V330H296V400H22V366H26A24 24 0 0 0 50 342V84A24 26 0 0 0 26 58H22Z" fill="#fff" stroke="#002960" stroke-width="9"/><path d="M50 34V26A8 8 0 0 1 58 18H68V34ZM62 18H140A8 8 0 0 1 148 26V392L107 344L66 392V32Q66 21 62 18Z" fill="#002960" stroke="#002960" stroke-width="9"/></svg><span>EPILEGO</span></a><button class="bag-open" type="button"><svg viewBox="0 0 21 23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5h17l1 14H1zM6.5 10V6a4 4 0 0 1 8 0v4" stroke-linecap="round"/></svg>Bag (<span class="bag-count">0</span>)</button></header>
+<section class="story"><div><h1>There’s a page for your story</h1><p>Every order comes with one page that explains the passage behind it. The back is lined, for your testimony.</p><p>Talking about your faith can feel awkward. It’s easier when you’ve already written it down, so start here.</p></div>
+<div><div class="paper" id="paper"><h2>My testimony</h2><label class="by">Written by <input id="by" maxlength="40" autocomplete="name"></label><label class="q" for="s1">Before I knew Him</label><textarea id="s1" placeholder="I was…"></textarea><label class="q" for="s2">How He called me</label><textarea id="s2" placeholder="It started when…"></textarea><label class="q" for="s3">What’s different now</label><textarea id="s3" placeholder="These days…"></textarea></div><div class="acts"><button class="btn" type="button" id="print">Print my page</button><p class="note-line">What you write stays on this device. We never see it.</p></div></div></section>
+</main>
+<footer class="on-dark"><div class="row"><form class="sign" novalidate><label for="mail">Get an email when the next drop opens</label><div><input id="mail" type="email" autocomplete="email" placeholder="you@example.com"><button class="btn light">Email me</button></div><p class="note-line" role="status"></p></form><p class="note-line">Verses are from the Berean Standard Bible.</p></div><nav class="links" aria-label="More"><a href="hoodie.html">Hoodie</a><a href="tee.html">Tee</a><a href="sweats.html">Sweats</a><a href="name.html">The name</a><a href="story.html">Your story</a></nav><p class="huge" aria-hidden="true">EPILEGO</p></footer>
+<script src="site.js"></script>
+<script src="ribbon.js"></script>
+<script>
+{
+  const boxes = [s1, s2, s3], saved = epilego.read('epilego-story', []);
+  by.value = epilego.read('epilego-name', '');
+  const grow = b => { b.style.height = ''; if (b.scrollHeight > b.clientHeight) b.style.height = Math.ceil(b.scrollHeight / 46) * 46 + 'px'; };
+  boxes.forEach((b, i) => { b.value = saved[i] || ''; grow(b); b.addEventListener('input', () => { grow(b); epilego.keep('epilego-story', boxes.map(x => x.value)); }); });
+  by.addEventListener('input', () => epilego.keep('epilego-name', by.value.trim()));
+  document.getElementById('print').addEventListener('click', () => window.print());
+  ribbon(() => {
+    const { W, w, pts, at, go, phone } = path(), p = at(paper), s = at('.story'), t = at('.story p:last-of-type');
+    if (phone) { go(W + w * 1.4, p.t - w * 2.6); go(W * .92, p.t - w * .9); }
+    else { go(W * .6, -w * 2); go(W * .57, p.t - w * .6); go(W * .72, p.t - w * .75); go(p.r - w * 2, p.t - w * .5, 10); }
+    go(p.r - w * .7, p.t + w * .7, 50); go(p.r - w * .55, p.t + w * 2.6, 60);
+    const start = pts.length;
+    if (phone) { go(p.r - w * .1, p.t + p.h * .4, 60); go(p.r + w * .1, p.t + p.h * .7, 60); go(p.r - w * .5, p.b + w * .4, 60); }
+    else { go(p.r + w * .1, p.t + p.h * .42, 60); go(p.r - w * .1, p.t + p.h * .7, 60); go(p.r - w * .6, p.b + w * .8, 60); }
+    return { width: w, points: pts, start };
+  });
+}
+</script>
+</body>
+</html>

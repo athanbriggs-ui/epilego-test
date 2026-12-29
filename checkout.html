@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Checkout | Epilego</title>
+<meta name="description" content="Your bag.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main id="top">
+<header class="top"><nav aria-label="Main"><a href="shop.html">Shop</a><a href="name.html">The name</a><a href="story.html">Your story</a></nav><a class="logo" href="index.html" aria-label="Epilego, home"><svg viewBox="14 10 290 398" stroke-linejoin="round" aria-hidden="true"><path d="M22 34H296V98H266V94A28 28 0 0 0 238 66H154V170A16 16 0 0 0 170 186H216A14 14 0 0 0 230 172V152H258V246H230V226A14 14 0 0 0 216 212H170A16 16 0 0 0 154 228V366H238A28 28 0 0 0 266 338V330H296V400H22V366H26A24 24 0 0 0 50 342V84A24 26 0 0 0 26 58H22Z" fill="#fff" stroke="#002960" stroke-width="9"/><path d="M50 34V26A8 8 0 0 1 58 18H68V34ZM62 18H140A8 8 0 0 1 148 26V392L107 344L66 392V32Q66 21 62 18Z" fill="#002960" stroke="#002960" stroke-width="9"/></svg><span>EPILEGO</span></a><button class="bag-open" type="button"><svg viewBox="0 0 21 23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5h17l1 14H1zM6.5 10V6a4 4 0 0 1 8 0v4" stroke-linecap="round"/></svg>Bag (<span class="bag-count">0</span>)</button></header>
+<section class="pay"><h1>Your bag</h1><ul id="order"></ul><button class="btn" type="button" id="go">Pay</button> <a class="more-link" href="shop.html" >Keep looking</a><p class="note-line" id="msg" role="status" style="margin-top:16px"></p></section>
+</main>
+<footer class="on-dark"><div class="row"><form class="sign" novalidate><label for="mail">Get an email when the next drop opens</label><div><input id="mail" type="email" autocomplete="email" placeholder="you@example.com"><button class="btn light">Email me</button></div><p class="note-line" role="status"></p></form><p class="note-line">Verses are from the Berean Standard Bible.</p></div><nav class="links" aria-label="More"><a href="hoodie.html">Hoodie</a><a href="tee.html">Tee</a><a href="sweats.html">Sweats</a><a href="name.html">The name</a><a href="story.html">Your story</a></nav><p class="huge" aria-hidden="true">EPILEGO</p></footer>
+<script src="site.js"></script>
+<script src="ribbon.js"></script>
+<script>
+{
+  go.hidden = !epilego.read('epilego-next-bag', []).length;
+  go.addEventListener('click', () => { msg.textContent = 'Checkout isn’t connected yet. Nothing was ordered or charged.'; });
+  ribbon(() => {
+    const { W, w, pts, at, go, phone } = path(), s = at('.pay');
+    go(W + w * 1.4, s.t + w * .3); go(W * (phone ? 1.02 : .88), s.t + w * 1.3); go(W * (phone ? 1.12 : .78), s.t + s.h * .35); go(W * (phone ? 1.05 : .9), s.t + s.h * .65); go(W * .8, s.b - w * .8);
+    return { width: w, points: pts, start: pts.length };
+  });
+}
+</script>
+</body>
+</html>

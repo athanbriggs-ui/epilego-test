@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The name | Epilego</title>
+<meta name="description" content="Epilego is a Greek word: to choose, to call by name.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main id="top">
+<header class="top"><nav aria-label="Main"><a href="shop.html">Shop</a><a href="name.html" aria-current=page>The name</a><a href="story.html">Your story</a></nav><a class="logo" href="index.html" aria-label="Epilego, home"><svg viewBox="14 10 290 398" stroke-linejoin="round" aria-hidden="true"><path d="M22 34H296V98H266V94A28 28 0 0 0 238 66H154V170A16 16 0 0 0 170 186H216A14 14 0 0 0 230 172V152H258V246H230V226A14 14 0 0 0 216 212H170A16 16 0 0 0 154 228V366H238A28 28 0 0 0 266 338V330H296V400H22V366H26A24 24 0 0 0 50 342V84A24 26 0 0 0 26 58H22Z" fill="#fff" stroke="#002960" stroke-width="9"/><path d="M50 34V26A8 8 0 0 1 58 18H68V34ZM62 18H140A8 8 0 0 1 148 26V392L107 344L66 392V32Q66 21 62 18Z" fill="#002960" stroke="#002960" stroke-width="9"/></svg><span>EPILEGO</span></a><button class="bag-open" type="button"><svg viewBox="0 0 21 23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5h17l1 14H1zM6.5 10V6a4 4 0 0 1 8 0v4" stroke-linecap="round"/></svg>Bag (<span class="bag-count">0</span>)</button></header>
+<section class="open greek"><h1>To choose, to call by name</h1><p class="big" id="word" lang="el">ἐπιλέγω</p><p class="lede">Epilego is a Greek word from the New Testament. We named the brand after it.</p></section>
+<section class="verses">
+<article><blockquote>“But Paul chose Silas and left…”<cite>Acts 15:40</cite></blockquote><p>This is where we found it. Luke uses the word when Paul picks the friend who will travel with him.</p></article>
+<article><blockquote>“He calls his own sheep by name and leads them out.”<cite>John 10:3</cite></blockquote><p>Jesus is describing a shepherd, and then says the shepherd is Him. He knows each one by name.</p></article>
+<article><blockquote>“You did not choose Me, but I chose you.”<cite>John 15:16</cite></blockquote><p>He says this to His disciples the night before the cross. Following Him is how you answer.</p></article>
+</section>
+<section id="name" class="on-dark"><img src="img/mark-3d.webp" width="1400" height="1400" alt="The Epilego mark: a brushed metal E with a navy cloth ribbon folded over it"><div><h2>The ribbon marks your place</h2><p>It’s the bookmark sewn into a Bible. We fold it over the E as a reminder to stay in the Word.</p><p><a class="btn light" href="shop.html">Shop the first drop</a></p></div></section>
+</main>
+<footer class="on-dark"><div class="row"><form class="sign" novalidate><label for="mail">Get an email when the next drop opens</label><div><input id="mail" type="email" autocomplete="email" placeholder="you@example.com"><button class="btn light">Email me</button></div><p class="note-line" role="status"></p></form><p class="note-line">Verses are from the Berean Standard Bible.</p></div><nav class="links" aria-label="More"><a href="hoodie.html">Hoodie</a><a href="tee.html">Tee</a><a href="sweats.html">Sweats</a><a href="name.html">The name</a><a href="story.html">Your story</a></nav><p class="huge" aria-hidden="true">EPILEGO</p></footer>
+<script src="site.js"></script>
+<script src="ribbon.js"></script>
+<script>
+{
+  ribbon(() => {
+    const { W, w, pts, at, go, wind, phone } = path(), N = at(word), Q = [...document.querySelectorAll('.verses article')].map(at), box = at('.verses'), e = at('#name'), pic = at('#name img');
+    N.t += N.h * .16; N.b -= N.h * .08; N.h = N.b - N.t;
+    go(W + w * 1.5, N.t - w * 3.4); go(W + w * .3, N.t - w * 2);
+    const start = wind(N);
+    go(W * .05, N.b + w * 1.5); go(W * .2, box.t - w * .7); go(W * .7, box.t + w * .1); go(W * .96, Q[0].t + w * .2);
+    go(W * (phone ? 1.1 : 1), Q[0].y); go(W * .9, Q[0].b + w * .6); go(W * .5, (Q[0].b + Q[1].t) / 2); go(W * .06, Q[1].t - w * (phone ? 1 : .6)); go(-w * .5, Q[1].y); go(W * .06, Q[1].b + w * 1.1); go(W * .5, (Q[1].b + Q[2].t) / 2); go(W * .96, Q[2].t - w * (phone ? 1.1 : .3)); go(W + w * .6, Q[2].y); go(W * .9, Q[2].b + w * .5);
+    go(W * .55, e.t - w * .5); go(pic.x, pic.t + w * 1.5); go(pic.x, pic.y);
+    return { width: w, points: pts, start };
+  });
+}
+</script>
+</body>
+</html>
