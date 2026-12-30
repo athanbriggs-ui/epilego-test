@@ -4,107 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#ededee">
 <title>Epilego | He calls His own by name</title>
 <meta name="description" content="Christian streetwear. Epilego is Greek for “to choose, to call by name.”">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<main id="top">
+<a class="skip" href="#start">Skip to content</a>
+<main>
 <section class="hero">
-  <header class="top"><nav aria-label="Main"><a href="shop.html">Shop</a><a href="name.html">The name</a><a href="story.html">Your story</a></nav><a class="logo" href="index.html" aria-label="Epilego, home"><svg viewBox="14 10 290 398" stroke-linejoin="round" aria-hidden="true"><path d="M22 34H296V98H266V94A28 28 0 0 0 238 66H154V170A16 16 0 0 0 170 186H216A14 14 0 0 0 230 172V152H258V246H230V226A14 14 0 0 0 216 212H170A16 16 0 0 0 154 228V366H238A28 28 0 0 0 266 338V330H296V400H22V366H26A24 24 0 0 0 50 342V84A24 26 0 0 0 26 58H22Z" fill="#fff" stroke="#002960" stroke-width="9"/><path d="M50 34V26A8 8 0 0 1 58 18H68V34ZM62 18H140A8 8 0 0 1 148 26V392L107 344L66 392V32Q66 21 62 18Z" fill="#002960" stroke="#002960" stroke-width="9"/></svg><span>EPILEGO</span></a><button class="bag-open" type="button"><svg viewBox="0 0 21 23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5h17l1 14H1zM6.5 10V6a4 4 0 0 1 8 0v4" stroke-linecap="round"/></svg>Bag (<span class="bag-count">0</span>)</button></header>
-  <div class="call"><h1>He calls His own by name</h1><p>From John 10:3. Epilego is Greek for “to choose, to call by name.”</p><a class="btn" href="shop.html">Shop the first drop</a></div>
+<header class="top">
+  <nav aria-label="Main"><a href="shop.html">Shop</a><a href="name.html">The name</a><a href="story.html">Your story</a></nav>
+  <a class="logo" href="index.html" aria-label="Epilego, home"><svg viewBox="14 10 290 398" stroke-linejoin="round" aria-hidden="true"><path d="M22 34H296V98H266V94A28 28 0 0 0 238 66H154V170A16 16 0 0 0 170 186H216A14 14 0 0 0 230 172V152H258V246H230V226A14 14 0 0 0 216 212H170A16 16 0 0 0 154 228V366H238A28 28 0 0 0 266 338V330H296V400H22V366H26A24 24 0 0 0 50 342V84A24 26 0 0 0 26 58H22Z" fill="#fff" stroke="#002960" stroke-width="9"/><path d="M50 34V26A8 8 0 0 1 58 18H68V34ZM62 18H140A8 8 0 0 1 148 26V392L107 344L66 392V32Q66 21 62 18Z" fill="#002960" stroke="#002960" stroke-width="9"/></svg><span>EPILEGO</span></a>
+  <button class="bag-open" type="button"><svg viewBox="0 0 21 23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5h17l1 14H1zM6.5 10V6a4 4 0 0 1 8 0v4" stroke-linecap="round"/></svg><span>Bag (<span class="bag-count">0</span>)</span></button>
+</header>
+<p class="backdrop" id="w1" aria-hidden="true">Epilego</p>
+<div class="ring"><ul id="ring">
+  <li data-piece="hoodie"><img src="img/hoodie-front.webp" alt="Hoodie, front"></li>
+  <li data-piece="tee"><img src="img/tee-back.webp" alt="Tee, back" loading="lazy"></li>
+  <li data-piece="sweats"><img src="img/sweats-front.webp" alt="Sweats, front" loading="lazy"></li>
+</ul></div>
+<div class="floor">
+  <div><h1 id="start" tabindex="-1">He calls His own by name</h1><a class="btn" href="shop.html">Shop the first drop</a></div>
+  <div class="pick" id="pick" role="group" aria-label="Bring to the front"><button type="button" data-i="2">Sweats</button><button type="button" data-i="0">Hoodie</button><button type="button" data-i="1">Tee</button><button type="button" id="spin" hidden>Pause</button></div>
   <form class="ask" id="ask"><label for="who">What’s your name?</label><input id="who" maxlength="14" autocomplete="given-name" placeholder="Type it here" spellcheck="false"></form>
-  <p class="word" id="w1" aria-hidden="true">Epilego</p>
+</div>
 </section>
-<section id="wall"><blockquote><span data-in="-60px 0">“You did not</span><span data-in="60px 0">choose Me, but</span><span data-in="-60px 0">I chose you.</span></blockquote><p><cite style="font-style:normal">From John 15:16</cite></p></section>
-<section id="name" class="on-dark"><img src="img/mark-3d.webp" width="1400" height="1400" alt="The Epilego mark: a brushed metal E with a navy cloth ribbon folded over it" loading="lazy"><div><h2><span lang="el">ἐπιλέγω</span><br>to choose, to call by name</h2><p>In Acts 15:40, Luke uses this word when Paul chooses Silas to go with him. Following Jesus is how you answer being chosen.</p><p>The ribbon is the bookmark sewn into a Bible. It marks your place in the Word.</p><p><a class="more-link" href="name.html">More about the name</a></p></div></section>
-<section id="shop" data-piece>
-  <h2>The first drop</h2><p class="intro">Every drop starts with one passage. This one is Matthew 28:19. The next will be a different passage, with its own pieces.</p>
-  <div class="ring"><ul id="ring">
-    <li data-piece="hoodie"><img src="img/hoodie-front.webp" alt="Hoodie, front" loading="lazy"></li><li data-piece="tee"><img src="img/tee-back.webp" alt="Tee, back" loading="lazy"></li><li data-piece="sweats"><img src="img/sweats-front.webp" alt="Sweats, front" loading="lazy"></li>
-  </ul><span class="mock">Mockups</span></div>
-  <div class="deal"><div aria-live="polite"><h3 id="what">Hoodie, $65</h3><p id="more"></p><a class="more-link" id="see" href="hoodie.html">See the hoodie</a></div><div class="turn"><button type="button" id="prev">Previous</button><button type="button" id="spin" hidden>Pause</button><button type="button" id="next">Next</button></div>
-  <div><form class="buy" data-id="hoodie"></form><form class="buy" data-id="tee" hidden></form><form class="buy" data-id="sweats" hidden></form></div></div>
+<section class="verse"><div class="hang dark"><div><blockquote>“You did not choose Me, but I chose you.”</blockquote><cite>John 15:16</cite></div></div></section>
+<section class="drop">
+<div class="head"><h2>The first drop</h2><div><p>Every drop starts with one passage. This one is Matthew 28:19. The next will be a different passage, with its own pieces.</p><p class="small">Pictures are mockups.</p></div></div>
+<ul class="rows">
+<li data-piece><a href="hoodie.html" tabindex="-1" aria-hidden="true"><img src="img/hoodie-back.webp" alt="" loading="lazy"></a><div><h3><a href="hoodie.html">Hoodie<span>$65</span></a></h3><p>Small crown on the chest, full crown and verse across the back.</p></div><form class="buy" data-id="hoodie"></form></li>
+<li data-piece><a href="tee.html" tabindex="-1" aria-hidden="true"><img src="img/tee-back.webp" alt="" loading="lazy"></a><div><h3><a href="tee.html">Tee<span>$35</span></a></h3><p>Boxy. Small name on the chest, full crown and verse across the back.</p></div><form class="buy" data-id="tee"></form></li>
+<li data-piece><a href="sweats.html" tabindex="-1" aria-hidden="true"><img src="img/sweats-front.webp" alt="" loading="lazy"></a><div><h3><a href="sweats.html">Sweats<span>$50</span></a></h3><p>Wide leg, Matthew 28:19 down one side.</p></div><form class="buy" data-id="sweats"></form></li>
+</ul>
 </section>
-<section id="pack"><div><h2>There’s a page for your story</h2><p class="l">Every order comes with one page that explains the passage behind it. The back is lined, so you can write your testimony.</p><p class="l">Talking about your faith can feel awkward. It’s easier when you’ve already written it down.</p><p class="l"><a class="btn" href="story.html">Write yours</a></p></div><div data-in><div class="sheets">
-  <div class="sheet"><h3>The passage</h3><p><b>What it says</b></p><i class="bars"></i><p><b>Who was listening</b></p><i class="bars"></i><p><b>Why it’s on your shirt</b></p><i class="bars"></i></div>
-  <div class="sheet back"><h3>My testimony</h3><p class="for" id="for"></p><div class="lines"></div></div></div></div></section>
+<section class="mark dark"><img src="img/mark-3d.webp" width="1400" height="1400" alt="The Epilego mark: a brushed metal E with a navy cloth ribbon folded over it" loading="lazy"><div><h2><span class="greek" lang="el">ἐπιλέγω</span>To choose, to call by name</h2><p>In Acts 15:40, Luke uses this word when Paul chooses Silas to go with him. Following Jesus is how you answer being chosen.</p><p>The ribbon is the bookmark sewn into a Bible. It marks your place in the Word.</p><a class="more-link" href="name.html">More about the name</a></div></section>
+<section class="story">
+<div class="head"><h2>There’s a page for your story</h2><div><p>Every order comes with one page that explains the passage behind it. The back is lined, so you can write your testimony.</p><p>Talking about your faith can feel awkward. It’s easier when you’ve already written it down.</p><a class="btn" href="story.html">Write yours</a></div></div>
+<div class="book" id="book">
+  <div class="leaf short">
+    <h3>The passage</h3>
+    <blockquote>“Therefore go and make disciples of all nations…”</blockquote><cite>Matthew 28:19</cite>
+    
+  </div>
+  <div class="leaf"><h3>My testimony</h3><label class="by">Written by <input id="by" maxlength="40" autocomplete="name"></label><label class="q" for="s1">Before I knew Him</label><textarea id="s1" style="--rows:6" placeholder="I was…"></textarea></div>
+</div>
+</section>
 </main>
-<footer class="on-dark"><div class="row"><form class="sign" novalidate><label for="mail">Get an email when the next drop opens</label><div><input id="mail" type="email" autocomplete="email" placeholder="you@example.com"><button class="btn light">Email me</button></div><p class="note-line" role="status"></p></form><p class="note-line">Verses are from the Berean Standard Bible.</p></div><nav class="links" aria-label="More"><a href="hoodie.html">Hoodie</a><a href="tee.html">Tee</a><a href="sweats.html">Sweats</a><a href="name.html">The name</a><a href="story.html">Your story</a></nav><p class="huge" aria-hidden="true">EPILEGO</p></footer>
+<footer class="dark">
+  <form class="sign" novalidate>
+    <label for="mail">Get an email when the next drop opens</label>
+    <div><input id="mail" type="email" autocomplete="email" placeholder="you@example.com"><button class="btn light">Email me</button></div>
+    <p class="small" role="status"></p>
+  </form>
+  <nav class="links" aria-label="More"><a href="hoodie.html">Hoodie</a><a href="tee.html">Tee</a><a href="sweats.html">Sweats</a><a href="name.html">The name</a><a href="story.html">Your story</a><p class="small">Verses are from the Berean Standard Bible.</p></nav>
+</footer>
 <script src="site.js"></script>
 <script src="ribbon.js"></script>
 <script src="clothes.js"></script>
 <script>
 {
-  // The visitor's name, set as large as it will fit
-  const words = [w1], stage = document.querySelector('.hero');
+  // The visitor's name takes the brand's place behind the clothes, set as large as it will fit
+  const stage = document.querySelector('.hero'); let lay;
   const fit = () => {
-    words.forEach(w => w.style.setProperty('--fs', '100px'));
-    const size = Math.min(100 * (stage.clientWidth * .95) / w1.offsetWidth, stage.clientHeight * .42);
-    words.forEach(w => w.style.setProperty('--fs', size + 'px'));
+    w1.style.letterSpacing = w1.style.marginRight = '';
+    w1.style.setProperty('--fs', '100px');
+    w1.style.setProperty('--fs', Math.min(100 * stage.clientWidth * .96 / w1.offsetWidth, innerWidth <= 760 ? innerWidth * .5 : stage.clientHeight * .4) + 'px');
+    // a short name spreads out, so its letters stand either side of the clothes
+    const n = [...w1.textContent].length, gap = (stage.clientWidth * .66 - w1.offsetWidth) / (n - 1);
+    if (n > 1 && gap > 0) { w1.style.letterSpacing = gap + 'px'; w1.style.marginRight = -gap + 'px'; }
   };
+  const show = () => { w1.textContent = who.value.trim() || 'Epilego'; fit(); lay?.(); };
   who.value = String(epilego.read('epilego-name', '')).slice(0, 14);
-  const name = () => {
-    const n = who.value.trim(); epilego.keep('epilego-name', n);
-    words.forEach(w => { w.textContent = n || 'Epilego'; });
-    document.getElementById('for').textContent = n ? 'Written by ' + n : '';
-    fit();
-  };
-  who.addEventListener('input', name);
+  who.addEventListener('input', () => { epilego.keep('epilego-name', by.value = who.value.trim()); show(); });
   ask.addEventListener('submit', e => { e.preventDefault(); who.blur(); });
-  addEventListener('resize', fit); document.fonts.ready.then(fit); name();
+  addEventListener('resize', fit); document.fonts.ready.then(fit); show();
+  epilego.story([s1], by); by.addEventListener('input', () => { who.value = by.value.slice(0, 14); show(); });
 
-  // The clothes: one in front, the others behind it, each turning on the spot
-  const info = [['hoodie', 'Hoodie, $65', 'Small crown on the chest, full crown and verse across the back.'], ['tee', 'Tee, $35', 'Boxy. Small name on the chest, full crown and verse across the back.'], ['sweats', 'Sweats, $50', 'Wide leg, Matthew 28:19 down one side.']];
+  // The clothes: one in front, the others beside it, each turning on the spot
+  const ids = ['hoodie', 'tee', 'sweats'], pics = [...ring.children], picks = [...pick.querySelectorAll('[data-i]')];
   let at = 0, three = null;
-  const pics = [...ring.children];
+  const front = () => ((at % 3) + 3) % 3;
   const turn = d => {
-    at += d; const i = ((at % 3) + 3) % 3;
-    what.textContent = info[i][1]; more.textContent = info[i][2]; see.href = info[i][0] + '.html'; see.textContent = 'See the ' + info[i][0];
-    document.querySelectorAll('#shop .buy').forEach(f => { f.hidden = f.dataset.id !== info[i][0]; });
-    three?.turn(d); three?.label('3D ' + info[i][0] + '. Drag to turn it around.');
-    ring.prepend(pics[i]); // without 3D only this one shows, and it's the one that flies to the bag
+    at += d; const i = front();
+    picks.forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+    three?.turn(d); three?.label('3D ' + ids[i] + '. Drag to turn it around.');
+    ring.prepend(pics[i]); // without 3D only this one shows
   };
   const say = () => { spin.textContent = three.spinning ? 'Pause' : 'Spin'; };
-  prev.onclick = () => turn(-1); next.onclick = () => turn(1); turn(0);
-  new IntersectionObserver((e, o) => {
-    if (!e[0].isIntersecting) return; o.disconnect();
-    clothes(ring, turn, () => { three = window.three = null; spin.hidden = true; }).then(t => { if (!t) return; three = window.three = t; t.turn(at); turn(0); spin.hidden = false; say(); spin.onclick = () => { t.spin(!t.spinning); say(); }; });
-  }, { rootMargin: '900px' }).observe(ring);
-
+  picks.forEach(b => b.addEventListener('click', () => { const d = (+b.dataset.i - front() + 3) % 3; turn(d === 2 ? -1 : d); }));
+  turn(0);
+  clothes(ring, turn, () => { three = window.three = null; spin.hidden = true; }).then(t => { if (!t) return; three = window.three = t; t.turn(at); turn(0); spin.hidden = false; say(); spin.onclick = () => { t.spin(!t.spinning); say(); }; });
 
   // The ribbon's route. Each point is x, y, depth (above 0 is in front of the content) and how tightly it winds.
-  const lay = ribbon(() => {
-    const W = document.documentElement.clientWidth, vh = document.querySelector('.hero').clientHeight, phone = W <= 760, w = Math.max(38, Math.min(112, W * .062));
-    const at = q => { const b = (q.nodeType ? q : document.querySelector(q)).getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top + scrollY, b: b.bottom + scrollY, w: b.width, h: b.height, x: b.left + b.width / 2 }; };
-    const N = at(w1), shop = at('#shop'), R = at('.ring'), wall = at('#wall'), about = at('#name'), pic = at('#name img'), pack = at('#pack'), [one, two] = [...document.querySelectorAll('.sheet')].map(at);
-    const pts = [];
-    const go = (x, y, z = -40, wind = 0) => pts.push([x, y, z, wind]);
-    // in from the top, then wound through the name
-    const fits = N.w / w, turns = fits < 6 ? 1 : fits < 10 ? 2 : 3, from = turns > 1 ? N.r - N.w * .13 : N.x + w * .6, to = turns > 1 ? N.l + N.w * .13 : N.x - w * .6;
-    if (W < 1000) { go(W + w * 1.4, N.t - w * 5); go(W + w * .9, N.t - w * 3); go(W * .97, N.t - w * 1.5, -20, .3); }
-    else { const A = at('#ask'), x = Math.min(W * .585, A.l - w * .8); go(x, -w * 2); go(x + w * .05, A.t); go(Math.max(x + w * 1.1, W * .67), Math.max(vh * .31, A.b + w * .75)); go(Math.min(W * .84, from + w * 1.5), N.t - w * 1.35, -30, .3); }
-    const cy = (N.t + N.b) / 2, ry = N.h / 2 + w * .42;
-    for (let i = 0, n = turns * 8 - 4; i <= n; i++) { const a = i * Math.PI / 4; go(from + (to - from) * i / n, cy - ry * Math.cos(a), i === n ? 34 : 62 * Math.sin(a), i === n ? .6 : 1); }
-    const start = pts.length;
-    const k0 = wall.t + wall.h * .5;
+  lay = ribbon(() => {
+    const { W, w, pts, at, go, wind, phone } = path(), N = at(w1), hero = at('.hero'), R = at('.ring'), V = at('.verse'), D = at('.drop'), rows = [...document.querySelectorAll('.rows img')].map(at), M = at('.mark'), pic = at('.mark img'), B = at(book), two = at('.leaf:last-child'), E = pic.l + pic.w * .39; // where the ribbon on the metal E hangs
+    const start = wind(phone ? { ...N, l: N.r - N.w * .4, w: N.w * .4, x: N.r - N.w * .24 } : N, phone ? 1 : undefined, 'edge');
     if (phone) {
-      go(W * .02, N.b + w * 1.6); go(W * .35, N.b + w * 2.6); go(W * .85, wall.t + w * .2); go(W + w * .2, k0); go(W * .8, wall.b - w * 1.1);
-      go(W * .5, about.t + w * .2); go(W * .5, pic.t + pic.h * .5); go(W * .8, pic.b); go(W + w, about.b - w * 3); go(W * .85, about.b - w * .2); go(W * .4, shop.t + w * .12); go(-w * .5, shop.t + w * 1.1); go(-w, shop.t + w * 3); go(-w * .5, R.t - w);
-      go(W * .12, R.t + R.h * .25, -50); go(W * .3, R.t + R.h * .6, -50); go(W * .8, R.t + R.h * .8, -50); go(W * .98, R.b + w * .6); go(W * .9, R.b + w * 3); go(W * .8, shop.b - w * 2); go(W * .45, shop.b - w * .1); go(-w * .2, pack.t + w * .7); go(-w, pack.t + w * 3); go(-w, one.t - w * 1.5); go(-w * .4, one.t + one.h * .2); go(W * .5, one.t + one.h * .5); go(W + w * .7, one.t + one.h * .6, 30); go(W + w * .7, one.b - w * 1.6, 60);
-      go(two.r - w * .75, two.t - w * .1, 50); go(two.r - w * .85, two.t + two.h * .4, 60); go(two.r - w * .7, two.b + w * .3, 60);
+      go(W * .68, R.t + w * .2); go(W * .55, R.t + R.h * .45); go(W * .96, R.t + R.h * .86); go(W + w, R.b + w); go(W + w, V.b - w * 5); go(W * .85, V.b - w * 1.3); go(W * .3, D.t - w * .1); go(-w * .4, D.t + w * 1.2); go(-w, rows[0].t - w * 3);
+      rows.forEach(r => { go(-w * .4, r.t - w * .6); go(r.x, r.y); go(-w * .8, r.b + w); });
+      go(-w, D.b - w * 3); go(W * .3, D.b - w * .4); go(pic.x, pic.y); go(W + w, pic.b + w); go(W + w, B.t); go(W + w * .8, two.t - w * 2, 30); go(two.r - w * .8, two.t - w * .1, 50); go(two.r - w * .9, two.y, 60); go(two.r - w * .75, two.b + w * .4, 60);
     } else {
-      go(W * .05, N.b + w * 1.45, 0); go(W * .11, N.b + w * 2.35); go(W * .3, wall.t + w * .15); go(W * .6, wall.t + w * .5);
-      // one loop beside the verse
-      const c = W * .87, d = k0, k = Math.min(W * .085, wall.h * .26); go(c + k * .95, d - k * .2, -70); go(c + k * .1, d + k * 1.15, -70); go(c - k, d + k * .1, -60); go(c - k * .1, d - k, -40); go(c + k, d + k * .5, -20); go(c + k * .3, d + k * 2, -20);
-      go(W * .62, wall.b - w * .6); go(W * .36, about.t - w * .1); go(pic.x, pic.t + pic.h * .4); go(pic.x, pic.b - pic.h * .2); go(W * .2, about.b + w * .5); go(W * .06, shop.t + w * 2.2);
-      go(W * .2, R.t + R.h * .2, -60); go(W * .325, R.t + R.h * .5, -60); go(W * .45, R.t + R.h * .64, -60); go(W * .57, R.t + R.h * .58, -60); go(W * .675, R.t + R.h * .4, -60); go(W * .8, R.t + R.h * .22, -60); go(W * .95, R.t + R.h * .45, -60); go(W * .975, R.b - w * .5); go(W * .97, shop.b - w * 1.6); go(W * .86, shop.b + w * .2);
-      const g = (one.r + two.l) / 2; go(g, one.t + w * .1, 50); go(g + w * .05, one.t + one.h * .5, 60); go(g, one.b + w * .5, 60);
+      go(W * .16, R.t + R.h * .42); go(W * .34, R.t + R.h * .62); go(W * .55, R.t + R.h * .78); go(W * .7, hero.b - w * .3); go(W * .88, V.t + w * 1.6);
+      go(W * .93, V.t + V.h * .32); go(W * .86, V.t + V.h * .55); go(W * .88, V.b - w * 1.8); go(W * .72, V.b - w * .55); go(W * .42, D.t - w * .45); go(W * .14, D.t + w * .2); go(-w * .35, D.t + w * 1.8); go(-w * .2, rows[0].t - w);
+      rows.forEach((r, i) => go(r.x + (i % 2 ? w * .15 : -w * .1), r.y));
+      go(E, M.t - w * .8); go(E, M.t + w); go(E, pic.y); go(W * .47, M.b + w * 1.2); go(W * .49, B.t - w * 1.6);
+      go(W * .5, B.t + w * .1, 50); go(W * .503, B.y, 60); go(W * .5, B.b + w * .7, 60);
     }
     return { width: w, points: pts, start };
   });
-  who.addEventListener('input', () => lay && lay());
 }
 </script>
 </body>

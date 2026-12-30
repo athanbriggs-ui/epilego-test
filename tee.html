@@ -4,45 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#ededee">
 <title>MT 28:19 Tee | Epilego</title>
 <meta name="description" content="A boxy tee. Small EPILEGO on the chest, with the full crown and verse print across the back.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<main id="top">
-<header class="top"><nav aria-label="Main"><a href="shop.html">Shop</a><a href="name.html">The name</a><a href="story.html">Your story</a></nav><a class="logo" href="index.html" aria-label="Epilego, home"><svg viewBox="14 10 290 398" stroke-linejoin="round" aria-hidden="true"><path d="M22 34H296V98H266V94A28 28 0 0 0 238 66H154V170A16 16 0 0 0 170 186H216A14 14 0 0 0 230 172V152H258V246H230V226A14 14 0 0 0 216 212H170A16 16 0 0 0 154 228V366H238A28 28 0 0 0 266 338V330H296V400H22V366H26A24 24 0 0 0 50 342V84A24 26 0 0 0 26 58H22Z" fill="#fff" stroke="#002960" stroke-width="9"/><path d="M50 34V26A8 8 0 0 1 58 18H68V34ZM62 18H140A8 8 0 0 1 148 26V392L107 344L66 392V32Q66 21 62 18Z" fill="#002960" stroke="#002960" stroke-width="9"/></svg><span>EPILEGO</span></a><button class="bag-open" type="button"><svg viewBox="0 0 21 23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5h17l1 14H1zM6.5 10V6a4 4 0 0 1 8 0v4" stroke-linecap="round"/></svg>Bag (<span class="bag-count">0</span>)</button></header>
-<section class="piece" data-piece><div><div class="view" id="view"><span class="mock">Mockup</span><div id="solo"><div data-piece="tee"><img src="img/tee-back.webp" alt="Tee, back"><img class="off" src="img/tee-front.webp" alt="Tee, front"></div></div></div><div class="sides"><button type="button" aria-pressed="true">Back</button><button type="button" aria-pressed="false">Front</button><button type="button" id="spin" hidden>Pause</button></div></div>
-<div><h1>Tee</h1><p class="price">$35</p><p>A boxy tee. Small EPILEGO on the chest, with the full crown and verse print across the back.</p><form class="buy" data-id="tee"></form><ul class="facts"><li>Full crown and verse print on the back</li><li>Small EPILEGO on the chest</li><li>Boxy fit with dropped shoulders</li><li>Cotton</li><li>Comes with a page explaining the passage, lined on the back for your testimony</li></ul></div></section>
-<section id="passage" class="on-dark"><blockquote>“Therefore go and make disciples of all nations…”<cite class="note-line">Matthew 28:19</cite></blockquote><dl><div><dt>Therefore</dt><dd>It points back to verse 18, where Jesus says all authority has been given to Him. That’s the crown.</dd></div><div><dt>Make disciples</dt><dd>This is the main command. A disciple is a learner who follows, and that takes time with someone.</dd></div><div><dt>All nations</dt><dd>Every people, with nobody left off the list. That includes the person who sits next to you.</dd></div></dl></section>
-<section id="others"><h2>Also in this drop</h2><p class="note-line">Pictures are mockups.</p><div><a href="hoodie.html"><img src="img/hoodie-back.webp" alt="">Hoodie, $65</a><a href="sweats.html"><img src="img/sweats-front.webp" alt="">Sweats, $50</a></div></section>
+<a class="skip" href="#start">Skip to content</a>
+<main>
+<section class="first">
+<header class="top">
+  <nav aria-label="Main"><a href="shop.html">Shop</a><a href="name.html">The name</a><a href="story.html">Your story</a></nav>
+  <a class="logo" href="index.html" aria-label="Epilego, home"><svg viewBox="14 10 290 398" stroke-linejoin="round" aria-hidden="true"><path d="M22 34H296V98H266V94A28 28 0 0 0 238 66H154V170A16 16 0 0 0 170 186H216A14 14 0 0 0 230 172V152H258V246H230V226A14 14 0 0 0 216 212H170A16 16 0 0 0 154 228V366H238A28 28 0 0 0 266 338V330H296V400H22V366H26A24 24 0 0 0 50 342V84A24 26 0 0 0 26 58H22Z" fill="#fff" stroke="#002960" stroke-width="9"/><path d="M50 34V26A8 8 0 0 1 58 18H68V34ZM62 18H140A8 8 0 0 1 148 26V392L107 344L66 392V32Q66 21 62 18Z" fill="#002960" stroke="#002960" stroke-width="9"/></svg><span>EPILEGO</span></a>
+  <button class="bag-open" type="button"><svg viewBox="0 0 21 23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5h17l1 14H1zM6.5 10V6a4 4 0 0 1 8 0v4" stroke-linecap="round"/></svg><span>Bag (<span class="bag-count">0</span>)</span></button>
+</header>
+<div class="piece" data-piece="tee">
+<div><div class="view" id="view"><p class="backdrop" id="word" aria-hidden="true">28:19</p><div class="stand"><div id="solo"><div data-piece="tee"><img src="img/tee-back.webp" alt="Tee, back"><img class="off" src="img/tee-front.webp" alt="Tee, front"></div></div></div></div>
+<div class="pick" id="pick" role="group" aria-label="View"><button type="button" aria-pressed="true" data-side="back">Back</button><button type="button" aria-pressed="false" data-side="front">Front</button><button type="button" id="spin" hidden>Pause</button></div></div>
+<div class="panel"><h1 id="start" tabindex="-1">Tee</h1><p class="price">$35</p><p>A boxy tee. Small EPILEGO on the chest, with the full crown and verse print across the back.</p><form class="buy" data-id="tee"></form><ul class="facts"><li>Boxy fit with dropped shoulders</li><li>Cotton</li><li>Comes with a page explaining the passage, lined on the back for your testimony</li></ul><p class="small mock">Pictures are mockups.</p></div>
+</div>
+</section>
+<section class="passage"><div class="hang dark"><div><blockquote>“Therefore go and make disciples of all nations…”</blockquote><cite>Matthew 28:19</cite></div></div>
+<dl>
+      <div><dt>Therefore</dt><dd>It points back to verse 18, where Jesus says all authority has been given to Him. That’s the crown.</dd></div>
+      <div><dt>Make disciples</dt><dd>This is the main command. A disciple is a learner who follows, and that takes time with someone.</dd></div>
+      <div><dt>All nations</dt><dd>Every people, with nobody left off the list. That includes the person who sits next to you.</dd></div>
+    </dl></section>
+<section class="others"><h2>Also in this drop</h2><ul><li><a href="hoodie.html"><img src="img/hoodie-back.webp" alt="" loading="lazy">Hoodie, $65</a></li><li><a href="sweats.html"><img src="img/sweats-front.webp" alt="" loading="lazy">Sweats, $50</a></li></ul></section>
 </main>
-<footer class="on-dark"><div class="row"><form class="sign" novalidate><label for="mail">Get an email when the next drop opens</label><div><input id="mail" type="email" autocomplete="email" placeholder="you@example.com"><button class="btn light">Email me</button></div><p class="note-line" role="status"></p></form><p class="note-line">Verses are from the Berean Standard Bible.</p></div><nav class="links" aria-label="More"><a href="hoodie.html">Hoodie</a><a href="tee.html">Tee</a><a href="sweats.html">Sweats</a><a href="name.html">The name</a><a href="story.html">Your story</a></nav><p class="huge" aria-hidden="true">EPILEGO</p></footer>
+<footer class="dark">
+  <form class="sign" novalidate>
+    <label for="mail">Get an email when the next drop opens</label>
+    <div><input id="mail" type="email" autocomplete="email" placeholder="you@example.com"><button class="btn light">Email me</button></div>
+    <p class="small" role="status"></p>
+  </form>
+  <nav class="links" aria-label="More"><a href="hoodie.html">Hoodie</a><a href="tee.html">Tee</a><a href="sweats.html">Sweats</a><a href="name.html">The name</a><a href="story.html">Your story</a><p class="small">Verses are from the Berean Standard Bible.</p></nav>
+</footer>
 <script src="site.js"></script>
 <script src="ribbon.js"></script>
 <script src="clothes.js"></script>
 <script>
 {
   // The piece in 3D, with Front, Back and Pause. Without 3D the buttons swap the pictures.
-  const pics = [...view.querySelectorAll('img')], sides = [...document.querySelectorAll('.sides button:not(#spin)')], faces = sides.map(b => b.textContent === 'Back' ? Math.PI : 0);
+  const pics = [...view.querySelectorAll('img')], sides = [...pick.querySelectorAll('[data-side]')], faces = sides.map(b => b.dataset.side === 'back' ? Math.PI : 0);
   let three = null;
   const mark = i => sides.forEach((s, n) => s.setAttribute('aria-pressed', n === i));
+  const shown = () => Math.max(0, pics.findIndex(p => !p.classList.contains('off')));
   const say = () => { spin.textContent = three.spinning ? 'Pause' : 'Spin'; };
   sides.forEach((b, i) => b.addEventListener('click', () => { pics.forEach((p, n) => p.classList.toggle('off', n !== i)); mark(i); if (three) { three.look(faces[i]); say(); } }));
-  clothes(solo, () => {}, () => { three = null; spin.hidden = true; mark(pics.findIndex(p => !p.classList.contains('off'))); }).then(t => {
+  clothes(solo, () => {}, () => { three = null; spin.hidden = true; mark(shown()); }).then(t => {
     if (!t) return; three = window.three = t;
-    t.pose(0, faces[Math.max(0, pics.findIndex(p => !p.classList.contains('off')))]); t.label('3D tee. Drag to turn it around.');
+    t.pose(0, faces[shown()]); t.label('3D tee. Drag to turn it around.');
     if (t.spinning) mark(-1); spin.hidden = false; say();
     spin.onclick = () => { t.spin(!t.spinning); mark(-1); say(); };
     t.canvas.addEventListener('turned', () => mark(-1));
   });
   ribbon(() => {
-    const { W, w, pts, at, go, phone } = path(), v = at('#view'), q = at('#passage'), o = at('#others'), h = at('.piece h1'), [a, b] = [...document.querySelectorAll('#others img')].map(at);
-    if (phone) { go(W + w * 1.5, v.t - w * 2); go(W * .8, v.t + w * .6); go(v.x, v.t + v.h * .45); go(W * .12, v.b - w * .8); }
-    else { go(W * .6, -w * 2); go(W * .59, 70); go(h.l - w * .95, h.t + h.h * .4); go(v.x + v.w * .2, v.t + v.h * .3); go(v.x - v.w * .1, v.t + v.h * .55); go(v.l + w * .3, v.t + v.h * .8); }
-    const start = pts.length;
-    go(-w * .6, v.b + w); go(-w, q.t - w * 4); go(W * .12, q.t - w * .6); go(W * .55, q.t + w * .15); go(W * (phone ? 1.12 : .93), q.t + w * 2); go(W * (phone ? 1.12 : .95), q.t + q.h * .45); go(W * 1.12, q.b - w * 3); go(W * .85, q.b - w * .2); go(W * (phone ? 1.06 : .62), o.t + w * (phone ? 1.6 : .9));
-    go(b.x + b.w * .1, b.t + b.h * .5); go(W * .5, b.b - w * .4); go(a.x + a.w * .1, a.t + a.h * .4); go(a.l + w * .1, a.b - w * .2);
+    const { W, w, pts, at, go, wind, phone } = path(), N = at(word), v = at('#view'), f = at('.first'), q = at('.passage'), o = at('.others'), [a, b] = [...document.querySelectorAll('.others img')].map(at);
+    const start = wind(N, 2, phone ? 'edge' : 'top');
+    if (phone) { go(W * .08, v.t + v.h * .5); go(W * .55, v.t + v.h * .75); go(W + w * .3, v.b - w * .6); go(W + w, v.b + w * 3); go(W + w, q.b - w * 2.6); go(W * .8, q.b - w * .1); go(W * .2, o.t); go(-w, o.t + w * 2); go(-w * .3, a.t - w); go(a.x, a.y); go(W * .5, a.b - w * .4); go(b.x, b.t + b.h * .4); go(b.r - w * .4, b.b - w * .1); }
+    else { go(v.l + v.w * .08, v.t + v.h * .5); go(v.x - v.w * .12, v.t + v.h * .72); go(v.r - w * 1.2, v.b - w * .6); go(W * .78, f.b + w * .15); go(W + w * .2, q.t + w * 1.4); go(W + w * 1.2, q.y); go(W + w * .2, q.b - w * 2); go(W * .78, q.b - w * .4); go(W * .6, o.t + w * 1.2); go(b.x + b.w * .12, b.t + b.h * .5); go(W * .52, b.b - w * .5); go(a.x, a.t + a.h * .5); go(a.l + w * .2, a.b - w * .1); }
     return { width: w, points: pts, start };
   });
 }

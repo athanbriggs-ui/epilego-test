@@ -1,4 +1,4 @@
-// Every page: buttons bounce, links on the same page glide, the bag opens out of the basket and is remembered on this device.
+// Every page: buttons bounce, the bag opens out of the basket and is remembered on this device.
 {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -27,31 +27,40 @@
   const box = document.createElement('dialog');
   box.id = 'bag'; box.setAttribute('aria-label', 'Bag');
   document.body.append(box);
+  const mark = d => `<svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${d}"/></svg>`;
+  const rows = () => bag.map((b, i) => { const p = PIECES[b.id], what = `${p.name}, size ${b.size}`; return `<li class="line"><img src="${p.img}" alt=""><div><b>${p.name}</b>Size ${b.size}<div class="many"><button type="button" data-row="${i}" data-by="-1" aria-label="${b.n > 1 ? 'One less' : 'Remove'}: ${what}">${mark('M1 7h12')}</button><span>${b.n}</span><button type="button" data-row="${i}" data-by="1" aria-label="One more: ${what}">${mark('M1 7h12M7 1v12')}</button></div></div><span class="cost">$${p.price * b.n}</span></li>`; }).join('');
+  const list = $('#order');
   const draw = () => {
     keep('epilego-next-bag', bag);
     const count = bag.reduce((a, b) => a + b.n, 0), sum = bag.reduce((a, b) => a + b.n * PIECES[b.id].price, 0);
     $$('.bag-count').forEach(c => { c.textContent = count; });
     box.innerHTML = `<header><h2>Bag</h2><button class="txt" id="bag-close" type="button">Close</button></header>
-      ${count ? `<ul>${bag.map((b, i) => `<li><img src="${PIECES[b.id].img}" alt=""><div><strong>${PIECES[b.id].name}</strong><br>Size ${b.size}${b.n > 1 ? `, ${b.n} of them` : ''}<br><button class="txt" data-out="${i}" type="button">Remove</button></div><span>$${PIECES[b.id].price * b.n}</span></li>`).join('')}</ul>` : '<p>Nothing in here yet.</p>'}
-      <div>${count ? `<p class="sum"><span>Total</span><span>$${sum}</span></p>` : ''}<button class="btn" type="button" id="bag-go">${count ? 'Check out' : 'Keep looking'}</button><p class="note-line" id="bag-msg" role="status"></p></div>`;
+      ${count ? `<ul>${rows()}</ul>` : '<p>Nothing in here yet.</p>'}
+      <div>${count ? `<p class="sum"><span>Total</span><span>$${sum}</span></p>` : ''}<button class="btn" type="button" id="bag-go">${count ? 'Check out' : 'Keep looking'}</button></div>`;
+    if (list) { list.innerHTML = count ? rows() : '<li>Your bag is empty.</li>'; $('#sum').textContent = '$' + sum; $('#total').hidden = !count; $('#empty').hidden = !!count; }
   };
+  // plus and minus, in the bag and on the checkout page
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.many button'); if (!b) return;
+    const i = +b.dataset.row, by = b.dataset.by, home = b.closest('dialog,#order'); bag[i].n += +by; const gone = bag[i].n < 1; if (gone) bag.splice(i, 1);
+    draw(); (gone ? $('.many button', home) || $('#bag-close,#empty', home.id === 'bag' ? home : document) : $(`[data-row="${i}"][data-by="${by}"]`, home))?.focus();
+  });
   const basket = () => $('.bag-open');
   const open = () => {
     if (box.open) return;
     const r = basket().getBoundingClientRect(), w = document.documentElement.clientWidth;
-    box.style.setProperty('--ox', r.left + r.width / 2 - (w - Math.min(420, w)) + 'px');
+    box.style.setProperty('--ox', r.left + r.width / 2 - (w - Math.min(440, w)) + 'px');
     box.style.setProperty('--oy', Math.max(0, r.top + r.height / 2) + 'px');
     box.showModal();
     if (!still.matches) box.animate([{ transform: 'scale(.04)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 480, easing: 'cubic-bezier(.3,.7,.25,1.06)' });
   };
   const shut = () => {
     if (still.matches) return box.close();
-    box.animate([{ transform: 'none' }, { transform: 'scale(.04)', opacity: .2 }], { duration: 260, easing: 'ease-in' }).onfinish = () => box.close();
+    box.animate([{ transform: 'none' }, { transform: 'scale(.04)', opacity: .2 }], { duration: 200, easing: 'cubic-bezier(.23,1,.32,1)' }).onfinish = () => box.close();
   };
+  const outside = e => { const r = box.getBoundingClientRect(); return e.target === box && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom); };
   box.addEventListener('click', e => {
-    const out = e.target.closest('[data-out]');
-    if (out) { bag.splice(+out.dataset.out, 1); draw(); $('#bag-close').focus(); }
-    else if (e.target.id === 'bag-close' || e.target === box) shut();
+    if (e.target.id === 'bag-close' || outside(e)) shut();
     else if (e.target.id === 'bag-go') bag.length ? location.href = 'checkout.html' : shut();
   });
   $$('.bag-open').forEach(b => b.addEventListener('click', open));
@@ -71,48 +80,20 @@
   // Everything you press squashes, then springs back
   document.addEventListener('click', e => {
     const el = e.target.closest('a[href],button,.sizes label');
-    if (!el || still.matches || getComputedStyle(el).display === 'inline') return;
+    if (!el || !e.detail || still.matches || el.closest('.many') || getComputedStyle(el).display === 'inline') return;
     (el.matches('label') ? $('span', el) : el).animate([{ scale: .92 }, { scale: 1.06, offset: .4 }, { scale: .985, offset: .7 }, { scale: 1 }], { duration: 460, easing: 'ease-out' });
   });
-
-  // Menu links glide
-  let run = 0;
-  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => run++, { passive: true, capture: true }));
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]'), el = a && document.getElementById(a.hash.slice(1));
-    if (!el || still.matches) return;
-    e.preventDefault();
-    const me = ++run, from = scrollY, to = () => Math.min(document.documentElement.scrollHeight - innerHeight, el.getBoundingClientRect().top + scrollY);
-    const time = Math.min(2200, 600 + Math.abs(to() - from) * .32); let t0;
-    const step = now => {
-      if (me !== run) return;
-      t0 ??= now; const t = Math.min(1, (now - t0) / time), k = t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
-      scrollTo({ top: from + (to() - from) * k, behavior: 'instant' });
-      if (t < 1) return requestAnimationFrame(step);
-      el.tabIndex = -1; el.style.outline = 'none'; el.focus({ preventScroll: true });
-    };
-    requestAnimationFrame(step);
-  });
-
-  // Things marked data-in rise as they come into view. Nothing is hidden without JavaScript or with reduced motion.
-  if (!still.matches) {
-    const seen = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return;
-      seen.unobserve(e.target);
-      e.target.animate([{ opacity: 0, translate: e.target.dataset.in || '0 40px' }, { opacity: 1, translate: '0 0' }], { duration: 800, easing: 'cubic-bezier(.2,.7,.2,1)' });
-    }), { rootMargin: '0px 0px -8% 0px' });
-    $$('[data-in]').forEach(el => { if (el.getBoundingClientRect().top > innerHeight) seen.observe(el); });
-  }
 
   const sign = $('.sign');
   sign?.addEventListener('submit', e => { e.preventDefault(); $('[role=status]', sign).textContent = 'Sign-up isn’t connected yet, so nothing was sent.'; });
 
-  // Checkout: what's in the bag
-  const list = $('#order');
-  if (list) {
-    const sum = bag.reduce((a, b) => a + b.n * PIECES[b.id].price, 0);
-    list.innerHTML = bag.length ? bag.map(b => `<li><img src="${PIECES[b.id].img}" alt=""><div><strong>${PIECES[b.id].name}</strong><br>Size ${b.size}${b.n > 1 ? `, ${b.n} of them` : ''}</div><span>$${PIECES[b.id].price * b.n}</span></li>`).join('') + `<li class="total"><span>Total</span><span>$${sum}</span></li>` : '<li class="none">Your bag is empty.</li>';
-  }
+  // The testimony page: saved on this device, and it grows as you write. The home page shows the first question.
+  window.epilego.story = (boxes, by) => {
+    const grow = b => { b.style.height = ''; if (b.scrollHeight > b.clientHeight) b.style.height = Math.ceil(b.scrollHeight / 46) * 46 + 'px'; };
+    const saved = read('epilego-story', []); by.value = read('epilego-name', '');
+    boxes.forEach((b, i) => { b.value = saved[i] || ''; grow(b); b.addEventListener('input', () => { grow(b); const all = read('epilego-story', []); all[i] = b.value; keep('epilego-story', all); }); });
+    by.addEventListener('input', () => keep('epilego-name', by.value.trim()));
+  };
 
   // Helpers for the ribbon's route on each page
   window.path = () => {
@@ -120,10 +101,12 @@
     const at = q => { const b = (q.nodeType ? q : $(q)).getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top + scrollY, b: b.bottom + scrollY, w: b.width, h: b.height, x: b.left + b.width / 2, y: b.top + scrollY + b.height / 2 }; };
     const go = (x, y, z = -40, wind = 0) => pts.push([x, y, z, wind]);
     // wind through a big word from right to left, ending in front
-    const wind = (N, turns) => {
+    const wind = (N, turns, side) => { // side: come in from the right edge, or down from the top, clear of the menu and logo
       const fits = N.w / w; turns ??= fits < 6 ? 1 : fits < 10 ? 2 : 3;
-      const from = turns > 1 ? N.r - N.w * .13 : N.x + w * .6, to = turns > 1 ? N.l + N.w * .13 : N.x - w * .6, cy = (N.t + N.b) / 2, ry = N.h / 2 + w * .42;
-      go(Math.min(W * .97, from + w * 1.5), N.t - w * 1.4, -20, .3);
+      const from = turns > 1 ? N.r - N.w * .13 : N.x + w * .6, to = turns > 1 ? N.l + N.w * .13 : N.x - w * .6, cy = (N.t + N.b) / 2, ry = N.h / 2 + w * (side ? .2 : .42);
+      if (side === 'top') { go(N.r + w * .9, -w * 2); go(N.r + w * .75, N.t - w * .9); go(N.r - w * .1, N.t - w * .05, -30, .3); }
+      else if (side) { go(W + w * 2, N.t + N.h * .5); go(Math.min(W * .99, from + w * 1.9), N.t + N.h * .12, -20, .3); }
+      else go(Math.min(W * .97, from + w * 1.5), N.t - w * 1.4, -20, .3);
       for (let i = 0, n = turns * 8 - 4; i <= n; i++) { const a = i * Math.PI / 4; go(from + (to - from) * i / n, cy - ry * Math.cos(a), i === n ? 34 : 62 * Math.sin(a), i === n ? .6 : 1); }
       return pts.length;
     };

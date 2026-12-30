@@ -49,7 +49,9 @@ window.ribbon = route => {
   const norm = a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
+  const high = () => Math.min(pageH, Math.ceil(tall * (1 + EXTRA * 2))); // never taller than a short page
   const lay = () => {
+    layers.forEach(l => { l.c.style.height = '0'; });
     const r = route(); W = r.width; const K = r.points; S = [];
     // a smooth line through the points, sampled evenly
     const raw = [];
@@ -81,7 +83,7 @@ window.ribbon = route => {
     let sum = 0; const pre = [0, ...ys.map(y => sum += y)];
     trig = ys.map((_, i) => { const a = Math.max(0, i - span), b = Math.min(ys.length, i + span); return (pre[b] - pre[a]) / (b - a); });
     { let q = 0; for (let i = 1; i <= Math.min(raw.length - 1, (r.start - 1) * 40 + 16); i++) q += Math.hypot(raw[i][0] - raw[i - 1][0], raw[i][1] - raw[i - 1][1], raw[i][2] - raw[i - 1][2]); startAt = q + W * .1; } wide = document.documentElement.clientWidth; tall = innerHeight; pageH = document.body.offsetHeight;
-    const dpr = Math.min(devicePixelRatio || 1, wide < 700 ? 2 : 1.75), h = Math.ceil(tall * (1 + EXTRA * 2));
+    const dpr = Math.min(devicePixelRatio || 1, wide < 700 ? 2 : 1.75), h = high();
     layers.forEach(({ c, g }) => { c.width = wide * dpr; c.height = h * dpr; c.style.width = wide + 'px'; c.style.height = h + 'px'; g.viewport(0, 0, c.width, c.height); });
     top = -1e9; if (still) head = total + W;
   };
@@ -93,7 +95,7 @@ window.ribbon = route => {
     return startAt + Math.max(0, S[a].s - startAt) * Math.min(1, scrollY / (innerHeight * .35));
   };
   const paint = now => {
-    const h = tall * (1 + EXTRA * 2);
+    const h = high();
     // the canvas scrolls with the page and only moves on when the reader nears its edge, so cloth and letters never slip apart
     if (Math.abs(top + tall * EXTRA - scrollY) > tall * EXTRA * .6) {
       top = Math.max(0, Math.min(pageH - h, scrollY - tall * EXTRA)); layers.forEach(l => { l.c.style.transform = `translateY(${top}px)`; });
