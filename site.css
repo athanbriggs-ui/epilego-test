@@ -87,9 +87,9 @@ header.top nav [aria-current]{text-decoration:underline;text-decoration-thicknes
 .ring{overflow-x:clip}.ring ul{position:absolute;inset:0}
 .ring li{position:absolute;inset:0 0 7%;display:grid;grid-template:100%/100%;place-items:end center;pointer-events:none;transform-origin:50% 100%;transition:translate .6s cubic-bezier(.2,.7,.2,1),scale .6s cubic-bezier(.2,.7,.2,1)}
 .ring img{width:min(42%,600px);height:90%;object-fit:contain;object-position:50% 100%;pointer-events:auto;cursor:pointer;filter:drop-shadow(14px 24px 18px rgb(20 20 30/.3))}
-.ring [data-piece=tee] img{height:84%}.ring [data-piece=sweats] img{width:min(24%,340px);height:100%}
+.ring [data-piece=tee] img{height:84%}.ring [data-piece=sweats] img{width:min(24%,340px);height:90%}
 .ring .front{z-index:2}.ring .front img{cursor:default}.ring .left{translate:-31% -17%;scale:.74}.ring .right{translate:31% -17%;scale:.74}
-@media(max-width:760px){.ring img{width:56%}.ring [data-piece=sweats] img{width:40%}.ring .left{translate:-33% -20%;scale:.5}.ring .right{translate:33% -20%;scale:.5}}
+@media(max-width:760px){.ring img{width:56%}.ring [data-piece=sweats] img{width:27%}.ring .left{translate:-35% -18%;scale:.52}.ring .right{translate:35% -18%;scale:.52}}
 @media(prefers-reduced-motion:reduce){.ring li{transition:none}}
 .pick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .pick button{min-height:48px;padding:0 18px;border:1.5px solid var(--line);border-radius:3px;background:var(--wall);font-weight:600}
@@ -276,7 +276,7 @@ footer h2~.sign div{margin-top:8px}
   header.top nav{grid-column:1/-1;order:3}
   .hero{height:auto;min-height:0}
   .hero .backdrop{margin-top:26px}
-  .hero .ring{position:relative;inset:auto;height:min(98vw,46svh);margin-top:0}
+  .hero .ring{position:relative;inset:auto;height:64vw;margin-top:22px}
   .hero{padding-bottom:44px}
   .hero .floor{display:contents}
   .floor>*{z-index:5;margin-inline:var(--gut)}.floor>:first-child{order:3;margin-top:26px}.floor .pick{order:2;margin-inline:0}.hero .ring{order:1}.hero .pick button{padding:0 13px}
