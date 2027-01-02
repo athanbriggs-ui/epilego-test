@@ -29,7 +29,7 @@ Every order comes with one page that explains the passage. The back is lined, fo
 
 ## Brand Commitments
 
-- The brand comes first. Matthew 28:19 is the first drop, not the theme of the whole site.
+- Matthew 28:19 is the theme verse, and the first drop is built on it. Later drops get their own passages.
 - A navy ribbon, the bookmark sewn into a Bible, runs through every page and moves as the reader scrolls.
 - Navy `#002960`, black, warm linen and light grey. Gold appears only in the crown artwork.
 - Geoform (falls back to Outfit) and EB Garamond.

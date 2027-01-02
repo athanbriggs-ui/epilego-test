@@ -62,10 +62,11 @@ window.clothes = async (ring, onturn, onlost) => {
   };
   const draw = () => {
     gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    const phone = W < 700, cam = 2.6 * H, big = n < 2 ? Math.min(H * .98, W * .9) : Math.min(H * .8, W * (phone ? .8 : .39)), rx = phone ? W * .82 : W * .4;
+    const phone = W < 700, cam = 2.6 * H, big = n < 2 ? Math.min(H * .98, W * .9) : Math.min(H * .8, W * (phone ? .8 : .39)), rx = phone ? W * .82 : W * .4,
+      floor = H * .035 - big * .44; // every hem in the carousel sits on this line
     items = list.map((p, i) => {
-      const t = (i - pos) * TAU / n, tall = p.id === 'sweats', s = tall ? Math.min(big / (p.h * .86), H * (n < 2 ? .88 : .8) / p.h) : big / (p.w * .97), z = (Math.cos(t) - 1) * H * .62;
-      return { p, i, x: Math.sin(t) * rx, y: H * (tall ? .012 : .035), z, s, back: Math.cos(t) };
+      const t = (i - pos) * TAU / n, tall = p.id === 'sweats', s = tall ? Math.min(big / (p.h * .86), H * (n < 2 ? .88 : .7) / p.h) : big / (p.w * .97), z = (Math.cos(t) - 1) * H * .62;
+      return { p, i, x: Math.sin(t) * rx, y: n < 2 ? H * (tall ? .012 : .035) : floor + p.h * s / 2 + (tall ? H * .03 : 0), z, s, back: Math.cos(t) };
     }).sort((a, b) => a.z - b.z);
     gl.disable(gl.DEPTH_TEST); gl.useProgram(shade.p); gl.uniform2f(shade.view, W, H);
     for (const o of items) {
