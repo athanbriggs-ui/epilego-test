@@ -85,7 +85,7 @@ header.top nav [aria-current]{text-decoration:underline;text-decoration-thicknes
 
 /* The clothes in 3D. A plain picture holds the place until they load, or where 3D isn't available. */
 .ring ul,.ring li,.three{position:absolute;inset:0}
-.ring li{display:grid;place-items:center}
+.ring li{display:grid;grid-template:100%/100%;place-items:center}
 .ring li:not(:first-child){display:none}
 .ring img{width:min(80%,520px);height:72%;object-fit:contain;filter:drop-shadow(14px 24px 18px rgb(20 20 30/.3))}
 .three{width:100%;height:100%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;animation:arrive .4s var(--ease-out)}
