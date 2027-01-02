@@ -22,7 +22,7 @@
 </header>
 <div class="piece" data-piece="tee">
 <div><div class="view" id="view"><p class="backdrop" id="word" aria-hidden="true">28:19</p><div class="stand"><div id="solo"><div data-piece="tee"><img src="img/tee-back.webp" alt="Tee, back"><img class="off" src="img/tee-front.webp" alt="Tee, front"></div></div></div></div>
-<div class="pick" id="pick" role="group" aria-label="View"><button type="button" aria-pressed="true" data-side="back">Back</button><button type="button" aria-pressed="false" data-side="front">Front</button><button type="button" id="spin" hidden>Pause</button></div></div>
+<div class="pick" id="pick" role="group" aria-label="View"><button type="button" aria-pressed="true" data-side="back">Back</button><button type="button" aria-pressed="false" data-side="front">Front</button></div></div>
 <div class="panel"><h1 id="start" tabindex="-1">Tee</h1><p class="price">$35</p><p>A boxy tee. Small EPILEGO on the chest, with the full crown and verse print across the back.</p><form class="buy" data-id="tee"></form><ul class="facts"><li>Boxy fit with dropped shoulders</li><li>Cotton</li><li>Comes with a page explaining the passage, lined on the back for your testimony</li></ul><p class="small mock">Pictures are mockups.</p></div>
 </div>
 </section>
@@ -44,23 +44,12 @@
 </footer>
 <script src="site.js"></script>
 <script src="ribbon.js"></script>
-<script src="clothes.js"></script>
 <script>
 {
-  // The piece in 3D, with Front, Back and Pause. Without 3D the buttons swap the pictures.
-  const pics = [...view.querySelectorAll('img')], sides = [...pick.querySelectorAll('[data-side]')], faces = sides.map(b => b.dataset.side === 'back' ? Math.PI : 0);
-  let three = null;
+  // Front and Back swap the pictures
+  const pics = [...view.querySelectorAll('img')], sides = [...pick.querySelectorAll('[data-side]')];
   const mark = i => sides.forEach((s, n) => s.setAttribute('aria-pressed', n === i));
-  const shown = () => Math.max(0, pics.findIndex(p => !p.classList.contains('off')));
-  const say = () => { spin.textContent = three.spinning ? 'Pause' : 'Spin'; };
-  sides.forEach((b, i) => b.addEventListener('click', () => { pics.forEach((p, n) => p.classList.toggle('off', n !== i)); mark(i); if (three) { three.look(faces[i]); say(); } }));
-  clothes(solo, () => {}, () => { three = null; spin.hidden = true; mark(shown()); }).then(t => {
-    if (!t) return; three = window.three = t;
-    t.pose(0, faces[shown()]); t.label('3D tee. Drag to turn it around.');
-    if (t.spinning) mark(-1); spin.hidden = false; say();
-    spin.onclick = () => { t.spin(!t.spinning); mark(-1); say(); };
-    t.canvas.addEventListener('turned', () => mark(-1));
-  });
+  sides.forEach((b, i) => b.addEventListener('click', () => { pics.forEach((p, n) => p.classList.toggle('off', n !== i)); mark(i); }));
   ribbon(() => {
     const { W, w, pts, at, go, wind, phone } = path(), N = at(word), v = at('#view'), f = at('.first'), q = at('.passage'), o = at('.others'), [a, b] = [...document.querySelectorAll('.others img')].map(at);
     const start = wind(N, 2, phone ? 'edge' : 'top');

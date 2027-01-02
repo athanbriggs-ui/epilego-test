@@ -22,13 +22,13 @@
 </header>
 <p class="backdrop" id="w1" aria-hidden="true">Epilego</p>
 <div class="ring"><ul id="ring">
-  <li data-piece="hoodie"><img src="img/hoodie-front.webp" alt="Hoodie, front"></li>
-  <li data-piece="tee"><img src="img/tee-back.webp" alt="Tee, back" loading="lazy"></li>
-  <li data-piece="sweats"><img src="img/sweats-front.webp" alt="Sweats, front" loading="lazy"></li>
+  <li class="front" data-piece="hoodie"><img src="img/hoodie-front.webp" alt="Hoodie, front"></li>
+  <li class="right" data-piece="tee"><img src="img/tee-back.webp" alt="Tee, back" loading="lazy"></li>
+  <li class="left" data-piece="sweats"><img src="img/sweats-front.webp" alt="Sweats, front" loading="lazy"></li>
 </ul></div>
 <div class="floor">
   <div><h1 id="start" tabindex="-1">He calls His own by name</h1><a class="btn" href="shop.html">Shop the first drop</a></div>
-  <div class="pick" id="pick" role="group" aria-label="Bring to the front"><button type="button" data-i="2">Sweats</button><button type="button" data-i="0">Hoodie</button><button type="button" data-i="1">Tee</button><button type="button" id="spin" hidden>Pause</button></div>
+  <div class="pick" id="pick" role="group" aria-label="Bring to the front"><button type="button" data-i="2">Sweats</button><button type="button" data-i="0">Hoodie</button><button type="button" data-i="1">Tee</button></div>
   <form class="ask" id="ask"><label for="who">What’s your name?</label><input id="who" maxlength="14" autocomplete="given-name" placeholder="Type it here" spellcheck="false"></form>
 </div>
 </section>
@@ -64,7 +64,6 @@
 </footer>
 <script src="site.js"></script>
 <script src="ribbon.js"></script>
-<script src="clothes.js"></script>
 <script>
 {
   // The visitor's name takes the brand's place behind the clothes, set as large as it will fit
@@ -84,20 +83,15 @@
   addEventListener('resize', fit); document.fonts.ready.then(fit); show();
   epilego.story([s1], by); by.addEventListener('input', () => { who.value = by.value.slice(0, 14); show(); });
 
-  // The clothes: one in front, the others beside it, each turning on the spot
-  const ids = ['hoodie', 'tee', 'sweats'], pics = [...ring.children], picks = [...pick.querySelectorAll('[data-i]')];
-  let at = 0, three = null;
-  const front = () => ((at % 3) + 3) % 3;
-  const turn = d => {
-    at += d; const i = front();
+  // The clothes: one in front, the others beside it. Press a button, or a piece itself, to bring it forward.
+  const pics = [...ring.children], picks = [...pick.querySelectorAll('[data-i]')];
+  const turn = i => {
     picks.forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
-    three?.turn(d); three?.label('3D ' + ids[i] + '. Drag to turn it around.');
-    ring.prepend(pics[i]); // without 3D only this one shows
+    pics.forEach((p, n) => { p.className = ['front', 'right', 'left'][(n - i + 3) % 3]; });
   };
-  const say = () => { spin.textContent = three.spinning ? 'Pause' : 'Spin'; };
-  picks.forEach(b => b.addEventListener('click', () => { const d = (+b.dataset.i - front() + 3) % 3; turn(d === 2 ? -1 : d); }));
+  picks.forEach(b => b.addEventListener('click', () => turn(+b.dataset.i)));
+  pics.forEach((p, i) => p.firstElementChild.addEventListener('click', () => turn(i)));
   turn(0);
-  clothes(ring, turn, () => { three = window.three = null; spin.hidden = true; }).then(t => { if (!t) return; three = window.three = t; t.turn(at); turn(0); spin.hidden = false; say(); spin.onclick = () => { t.spin(!t.spinning); say(); }; });
 
   // The ribbon's route. Each point is x, y, depth (above 0 is in front of the content) and how tightly it winds.
   lay = ribbon(() => {
@@ -108,7 +102,12 @@
       rows.forEach(r => { go(-w * .4, r.t - w * .6); go(r.x, r.y); go(-w * .8, r.b + w); });
       go(-w, D.b - w * 3); go(W * .3, D.b - w * .4); go(pic.x, pic.y); go(W + w, pic.b + w); go(W + w, B.t); go(W + w * .8, two.t - w * 2, 30); go(two.r - w * .8, two.t - w * .1, 50); go(two.r - w * .9, two.y, 60); go(two.r - w * .75, two.b + w * .4, 60);
     } else {
-      go(W * .16, R.t + R.h * .42); go(W * .34, R.t + R.h * .62); go(W * .55, R.t + R.h * .78); go(W * .7, hero.b - w * .3); go(W * .88, V.t + w * 1.6);
+      // one loop under the first letter, in front of it, and clear of the heading below
+      const turn = Math.min(N.b + w * 1.9, at('.hero h1').t - w * .7), tight = (N.b + w * 1.9 - turn) / w;
+      go(N.l + w * (tight - .1), N.b + w * (.75 - tight * .25), 60); go(N.l + w * (.1 + tight), turn, 30);
+      if (W <= 1000) { go(W * .3, R.t + R.h * .6); go(W * .47, R.b); go(W * .52, hero.b - w); }
+      else { go(W * .34, R.t + R.h * .66); go(W * .55, R.t + R.h * .78); go(W * .7, hero.b - w * .3); }
+      go(W * .88, V.t + w * 1.6);
       go(W * .93, V.t + V.h * .32); go(W * .86, V.t + V.h * .55); go(W * .88, V.b - w * 1.8); go(W * .72, V.b - w * .55); go(W * .42, D.t - w * .45); go(W * .14, D.t + w * .2); go(-w * .35, D.t + w * 1.8); go(-w * .2, rows[0].t - w);
       rows.forEach((r, i) => go(r.x + (i % 2 ? w * .15 : -w * .1), r.y));
       go(E, M.t - w * .8); go(E, M.t + w); go(E, pic.y); go(W * .47, M.b + w * 1.2); go(W * .49, B.t - w * 1.6);

@@ -23,7 +23,7 @@ Every order comes with one page that explains the passage. The back is lined, fo
 ## Capabilities and Constraints
 
 - Three real products: Hoodie $65, Tee $35, Sweats $50, in S, M and L. All pictures are mockups.
-- Static HTML, CSS and JavaScript, no build step. Works without 3D and with reduced motion.
+- Static HTML, CSS and JavaScript, no build step. Works without WebGL and with reduced motion.
 - Checkout and email sign-up are not connected, and the page says so when either is used.
 - The bag, the visitor's name and the testimony are saved only on the visitor's device.
 
@@ -37,4 +37,4 @@ Every order comes with one page that explains the passage. The back is lined, fo
 
 ## Evidence on Hand
 
-Product mockups in `img/` and 3D shapes in `clothes.bin`. There are no reviews, press or customer photos. Do not make any up. Verses are from the Berean Standard Bible.
+Product mockups in `img/`. The clothes are plain pictures: the owner prefers them to 3D. There are no reviews, press or customer photos. Do not make any up. Verses are from the Berean Standard Bible.
